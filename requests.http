@@ -1,0 +1,50 @@
+### Application info
+GET http://localhost:8080/api/info
+
+### Get all customers
+GET http://localhost:8080/api/customers
+
+### Get customer by id
+GET http://localhost:8080/api/customers/1
+
+### Filter customers by name
+GET http://localhost:8080/api/customers?name=Bauer
+
+### Create customer
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith",
+  "email": "john.smith@example.com"
+}
+
+### Update customer
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": "jack.bauer@ctu.gov"
+}
+
+### Delete customer
+DELETE http://localhost:8080/api/customers/2
+
+### Error: customer does not exist (404)
+GET http://localhost:8080/api/customers/999
+
+### Error: invalid data (400)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Smith",
+  "email": "wrong-email"
+}
+
+### Statistics
+GET http://localhost:8080/api/customers/statistics
