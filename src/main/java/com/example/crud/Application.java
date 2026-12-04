@@ -30,9 +30,10 @@ public class Application {
                 log.info(customer.toString());
             }
 
-            Customer customer = repository.findById(1L).get();
-            log.info("Customer found with findById(1L):");
-            log.info(customer.toString());
+            repository.findById(1L).ifPresent(customer -> {
+                log.info("Customer found with findById(1L):");
+                log.info(customer.toString());
+            });
 
             log.info("Customer found with findByLastNameStartsWithIgnoreCase('Bauer'):");
             repository.findByLastNameStartsWithIgnoreCase("Bauer").forEach(bauer -> log.info(bauer.toString()));
