@@ -171,6 +171,16 @@ class CustomerControllerTest {
     }
 
     @Test
+    void statisticsReturnsNumberOfCustomers() throws Exception {
+        when(repository.count()).thenReturn(5L);
+
+        mockMvc.perform(get("/api/customers/statistics"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalCustomers").value(5))
+                .andExpect(jsonPath("$.contributorStudentId").value("79836"));
+    }
+
+    @Test
     void infoEndpoint() throws Exception {
         mockMvc.perform(get("/api/info"))
                 .andExpect(status().isOk())
