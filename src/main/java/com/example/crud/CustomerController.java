@@ -1,7 +1,9 @@
 package com.example.crud;
 
 import java.net.URI;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +36,16 @@ public class CustomerController {
             return repository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(value, value);
         }
         return repository.findAll();
+    }
+
+    // GET /api/customers/statistics
+    // number of customers is counted in the database every time, not hardcoded
+    @GetMapping("/statistics")
+    public Map<String, Object> getStatistics() {
+        Map<String, Object> statistics = new LinkedHashMap<>();
+        statistics.put("totalCustomers", repository.count());
+        statistics.put("contributorStudentId", "79836");
+        return statistics;
     }
 
     @GetMapping("/{id}")
