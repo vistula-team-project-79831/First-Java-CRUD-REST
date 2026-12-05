@@ -12,6 +12,7 @@ assignment with a REST API. The Vaadin UI and the REST API work on the same data
 - Spring Boot 3.4 (Web, Data JPA, Validation)
 - H2 in-memory database
 - Vaadin 24 (graphical interface)
+- springdoc-openapi (Swagger UI)
 
 ## How to run
 
@@ -29,6 +30,7 @@ mvnw.cmd spring-boot:run
 
 - Graphical interface: http://localhost:8080
 - REST API: http://localhost:8080/api/customers
+- Swagger UI (for testing the API): http://localhost:8080/swagger-ui.html
 
 Run the tests:
 
@@ -49,7 +51,7 @@ The database is in memory, so the data is reset after every restart. Five sample
 | PUT | `/api/customers/{id}` | Update a customer | 200 |
 | DELETE | `/api/customers/{id}` | Delete a customer | 204 |
 | GET | `/api/info` | Application information | 200 |
-| GET | `/api/customers/statistics` | Number of customers (added by my partner via PR) | 200 |
+| GET | `/api/customers/statistics` | Total number of customers and contributor's student ID (added by my partner via PR) | 200 |
 
 Error responses:
 
@@ -129,6 +131,19 @@ curl -i http://localhost:8080/api/customers/999
 }
 ```
 
+Statistics:
+
+```
+curl http://localhost:8080/api/customers/statistics
+```
+
+```json
+{
+  "totalCustomers": 5,
+  "contributorStudentId": "79836"
+}
+```
+
 Application info:
 
 ```
@@ -145,9 +160,28 @@ curl http://localhost:8080/api/info
 
 ## Screenshots
 
-Screenshots of the application and API tests are in the [`doc`](doc) directory.
+The API was tested with Swagger UI. All screenshots are in the [`doc`](doc) directory.
+
+| # | Screenshot |
+|---|------------|
+| 1 | [Application started locally (console)](doc/01-app-startup-logs.png) |
+| 2 | [Graphical interface running](doc/02-app-running-gui.png) |
+| 3 | [Swagger UI with all endpoints](doc/03-swagger-ui.png) |
+| 4 | [GET all customers - 200](doc/04-get-all-customers.png) |
+| 5 | [Filter customers by name - 200](doc/05-filter-by-name.png) |
+| 6 | [GET customer by ID - 200](doc/06-get-customer-by-id.png) |
+| 7 | [POST create customer - 201](doc/07-post-create-customer.png) |
+| 8 | [PUT update customer - 200](doc/08-put-update-customer.png) |
+| 9 | [DELETE customer - 204](doc/09-delete-customer.png) |
+| 10 | [Error: customer not found - 404](doc/10-error-404-not-found.png) |
+| 11 | [Error: invalid data - 400](doc/11-error-400-validation.png) |
+| 12 | [Statistics endpoint](doc/12-statistics-endpoint.png) |
+| 13 | [Info endpoint](doc/13-info-endpoint.png) |
+| 14 | [GUI shows the changes made through the API (same data)](doc/14-gui-shows-api-changes.png) |
+
+Screenshots from the previous First-Java-CRUD assignment are in [`doc/first-java-crud`](doc/first-java-crud).
 
 ## Pull Requests
 
-- Statistics endpoint added by my partner to this repository: _link will be added_
-- Statistics endpoint added by me to my partner's repository: _link will be added_
+- Statistics endpoint added by my partner to this repository: https://github.com/vistula-team-project-79831/First-Java-CRUD-REST/pull/1
+- Statistics endpoint added by me to my partner's repository: https://github.com/vistula-team-project-79836/First-Java-CRUD-REST/pull/1
